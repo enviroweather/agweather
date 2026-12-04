@@ -287,6 +287,11 @@ ul {
   margin: 0;
   padding: 0;
 }
+
+ul li {
+ margin-bottom: 1;
+}
+
 dialog {
   padding: 0;
 }
@@ -533,6 +538,12 @@ h6 {
     text-align: start;
   }
 }
+
+
+.linklist li {
+  margin-bottom: 1rem;
+}
+
 .avatar {
   position: relative;
   display: inline-flex;
