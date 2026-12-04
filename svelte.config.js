@@ -1,17 +1,17 @@
 // svelte.config.js
 import adapter from '@sveltejs/adapter-static';
+import { APP_REDIRECTS } from './src/lib/redirects.js';
 
-
-  // export default {
-	/* or */
-
-  /** @type {import('@sveltejs/kit').Config} */
-  const config = {
+/** @type {import('@sveltejs/kit').Config} */
+const config = {
 	trailingSlash: 'always',
 	kit: {
 		paths: {
 			// Leave empty for a root deployment, or set BASE_PATH=/agweather for a subdirectory.
 			base: process.env.BASE_PATH ?? ''
+		},
+		prerender: {
+			entries: ['*', ...Object.keys(APP_REDIRECTS)]
 		},
 		adapter: adapter({
 			pages: 'build',
@@ -22,17 +22,3 @@ import adapter from '@sveltejs/adapter-static';
 };
 
 export default config;
-
-
-// import adapter from '@sveltejs/adapter-vercel';
-
-// /** @type {import('@sveltejs/kit').Config} */
-// const config = {
-// 	compilerOptions: {
-// 		// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
-// 		runes: ({ filename }) => filename.split(/[/\\]/).includes('node_modules') ? undefined : true
-// 	},
-// 	kit: { adapter: adapter() }
-// };
-
-// export default config;
