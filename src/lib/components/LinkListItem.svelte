@@ -12,5 +12,5 @@
     >
         {text}
     </a>
-    &nbsp; <span class="text-emerald-600" aria-hidden="true">&rarr;</span>
+    &nbsp; <span class="text-emerald-950" aria-hidden="true">&rarr;</span>
 </li>
