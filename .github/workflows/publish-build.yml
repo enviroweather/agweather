@@ -1,8 +1,8 @@
-name: Publish build/ to agweather-build
+name: Build and publish agweather-build
 
-# Mirrors the contents of build/ (committed on this branch) to the root of
-# the separate enviroweather/agweather-build repo. Does NOT run pnpm/vite -
-# the build/ folder must already be built and committed before pushing here.
+# Builds the static site from this repository's production branch, then mirrors
+# only build/ to the root of the separate enviroweather/agweather-build repo.
+# Generated files remain ignored in this source repository.
 on:
   push:
     branches:
@@ -23,9 +23,25 @@ jobs:
       - name: Checkout production branch
         uses: actions/checkout@v4
 
-      - name: Verify build output exists
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.8.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static site
+        run: pnpm run build
+
+      - name: Verify build output
         run: |
-          test -d build || { echo "::error::No build/ folder on this branch - commit a built site before pushing to production."; exit 1; }
           test -f build/index.html || { echo "::error::build/index.html missing."; exit 1; }
           test -f build/api/forecast-proxy.php || { echo "::error::build/api/forecast-proxy.php missing."; exit 1; }
 

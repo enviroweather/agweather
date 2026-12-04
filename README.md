@@ -4,8 +4,19 @@ This is the code to build the MSU AgWeather website for Dr. Jeff Andresen, MSU
 Geography, Environment, and Spatial Sciences.  It is designed based on MSU web 
 branding and accessibility standards (to the best of our ability)
 
-This code will 'build' a website in the `/build` folder.   See below for how to 
+This code will 'build' a website in the `/build` folder.   See below for how to
 build and deploy it, but the end product is https://github.com/enviroweather/agweather-build
+
+### Production publication
+
+The `production` branch is built in GitHub Actions. A push to that branch installs
+the locked dependencies with pnpm, runs `pnpm run build`, and publishes the
+contents of the generated `build/` directory to the root of the
+`enviroweather/agweather-build` repository's `main` branch.
+
+`build/` remains generated output and is ignored by this source repository. It
+is not committed here; the publication workflow creates the directory in its
+runner and pushes only that directory's contents to `agweather-build`.
 
 ## Tech
 
