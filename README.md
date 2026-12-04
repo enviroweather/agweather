@@ -47,71 +47,42 @@ preview all the other pages simply, you can just do `pnpm run dev` to get
 hot reload, etc or `pnpm run preview`  to preview the built version (requires
 rebuild to see changes) but these `pnpm` commands won't run PHP stuff. 
 
-### Test... tbd
+### Automated testing
 
-- will require writing tests to ensure all pages build
-- uses [`playwright` ](https://playwright.dev/)
-- TODO:  add accessibility testing, see https://playwright.dev/docs/accessibility-testing 
+Automated tests use two layers:
 
+- **Unit tests** use Vitest for TypeScript and utility code in `src/**/*.spec.ts`.
+- **End-to-end tests** use Playwright to test the generated website in Chromium. Playwright builds the SvelteKit site, starts PHP's development server against `build/`, waits for the site to be available, and stops the server when the tests finish. This closely matches deployment on a PHP-only web server.
 
-### Deployment
+The forecast test uses a deterministic mock response so normal E2E runs do not depend on the external MAWN forecast service being available. The PHP forecast proxy remains part of the development and manual integration-test workflow.
 
-This repo uses github and github actions.   
-
-**when it's ready for deployment**
-
-0. build the latest/greatest version `pnmp run build`
-1. checkout production branch with `git checkout production`
-2. merge or rebase (I like rebase)   `git rebase main`  (only when on production)
-3. send to github `git push origin production` 
-4. Pushing to the `production` branch (with a built `build/` folder committed)
-triggers [`.github/workflows/publish-build.yml`](.github/workflows/publish-build.yml),
-which mirrors (copies/pushes) `build/` to the root of the github rebo http://github.com/enviroweather/agweather-build`. 
-
-
-## Deployment setup
-
-If you move these repos you will need to setup ssh keys for the workflow to work 
-(pushing the production branch 'build' folder to a new repo)
-
-One-time setup
-
-1. **Generate an SSH key pair.**  I used ssh-keygen to the file `~/.ssh/agweather-deploy` and don't add a passphrase
-2. **Add the public key** ( `agweather-deploy.pub`) as a Deploy Key (write access) on enviroweather/agweather-build → Settings → Deploy keys.
-3. Add the private key as a secret named AGWEATHER_BUILD_DEPLOY_KEY on enviroweather/agweather → Settings → Secrets and variables → Actions.
-4. Make sure agweather-build exists (even empty) before the first run.
-
-For deployment at a web root, the default build is ready to copy. For a subdirectory such as `/agweather`, build with:
+Install the Playwright browser once:
 
 ```sh
-BASE_PATH=/agweather pnpm run build
+pnpm run test:e2e:install
 ```
 
-The forecast page requests same-origin data from `api/forecast-proxy.php?station=klan`, so no CORS configuration is required between the browser and the PHP script. Static-only preview commands do not execute PHP; test the generated `build/` directory with a local Apache/PHP server when validating forecasts.
-
-## Editing
-
-This is a Svelte site that uses reuseable components, found in /src/lib/components. Currently there 
-are only the header, nav and footer.  The rest of the page is only HTML and a little javascript. 
-
-The Theme of the page is taken from https://github.com/billspat/Unofficial-MSU-Website-Template , 
-a build is in https://billspat.github.io/Unofficial-MSU-Website-Template/
-
-This site uses only a handful of design elements from that theme, but when adding more look for 
-examples from that theme. 
-
-## Note
-
-This project was started with the Svelte `sv` utility as follows:
+Run the test suites:
 
 ```sh
-# recreate the skeleton basis for this project
-pnpm dlx sv@0.15.3 create --template minimal --types ts --add eslint vitest="usages:unit" playwright tailwindcss="plugins:typography" sveltekit-adapter="adapter:static" --install pnpm agweather
+pnpm run test:unit          # Run Vitest unit tests in watch mode
+pnpm run test:unit -- --run # Run Vitest once
+pnpm run test:e2e           # Build and test the static site through PHP
+pnpm run test:e2e:headed    # Run browser tests with a visible browser
+pnpm run test:e2e:ui        # Open Playwright's interactive test UI
+pnpm test                   # Run unit tests once, followed by E2E tests
 ```
 
+### Accessibility testing
 
-### More!
+All prerendered page routes are checked with [`@axe-core/playwright`](https://github.com/dequelabs/axe-core-npm). The checks cover automated WCAG 2.0, 2.1, and 2.2 A/AA rules, including color contrast, document structure, accessible names, and form labeling.
 
-See also the [notes](notes) folder in this repo for more hints on about how to develop
+Run only the accessibility audits with:
+
+```sh
+pnpm run test:e2e:a11y
+```
+
+Accessibility checks are also included in `pnpm run test:e2e` and `pnpm test`. Automated scans are useful regression tests but do not replace manual testing with keyboard navigation, screen readers, zoom, focus-order review, and different viewport sizes.
 
 

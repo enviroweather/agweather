@@ -1,6 +1,29 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
+
+const port = 9000;
+const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
-	webServer: { command: 'npm run build && npm run preview', port: 4173 },
-	testMatch: '**/*.e2e.{ts,js}'
+	testDir: './tests/e2e',
+	testMatch: '**/*.e2e.{ts,js}',
+	fullyParallel: true,
+	forbidOnly: Boolean(process.env.CI),
+	retries: process.env.CI ? 2 : 0,
+	reporter: process.env.CI ? 'github' : 'list',
+	use: {
+		baseURL,
+		trace: 'on-first-retry'
+	},
+	projects: [
+		{
+			name: 'chromium',
+			use: { ...devices['Desktop Chrome'] }
+		}
+	],
+	webServer: {
+		command: `pnpm run build && php -S 127.0.0.1:${port} -t build`,
+		url: baseURL,
+		reuseExistingServer: !process.env.CI,
+		timeout: 120_000
+	}
 });
