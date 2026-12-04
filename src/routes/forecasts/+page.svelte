@@ -60,7 +60,7 @@
 <div id="forecast_index_page" class="py-8 px-4 sm:px-8">
     <div class="max-w-7xl mx-auto space-y-8">
         <!-- HERO SECTION -->
-        <div class="bg-msu-dark text-white p-6 sm:p-8 rounded-2xl shadow-lg border-b-4 border-emerald-500">
+        <div class="bg-msu-dark text-white p-4 sm:p-8 rounded-2xl shadow-lg border-b-4 border-emerald-500">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <!-- <span class="badge bg-emerald-800 text-emerald-200 border-none font-bold text-xs uppercase tracking-wider mb-2">
@@ -79,7 +79,7 @@
 
         <!-- page descriptionn-->
         <div id="Forecast Page Description"
-            class="bg-slate-800 p-6 rounded-xl bg-slate-50 border border-slate-300 text-white shadow-sm flex flex-col justify-between">
+            class="bg-slate-800 p-4 rounded-xl bg-slate-50 border border-slate-300 text-white shadow-sm flex flex-col justify-between">
             <p>The following are primarily direct links to text-forecasts from the National Weather Services by Region.  We also provide 
                     local NWS station forecasts based on the National Blend of Models forecast product for hourly data both formatted and in raw text.
                     NWS forecast reports open in a new tab or window. 
@@ -93,17 +93,17 @@
             <div class="grid gap-4 content-start">
 
                <div id="state_forecast" 
-                    class="bg-white p-6 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 shadow-sm flex flex-col justify-between" >
+                    class="bg-white p-4 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 shadow-sm flex flex-col justify-between" >
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-4">
                         State Forecast
                     </h2>
                     <div class="py-4 flex items-center">
-                        <p>
+                        <ul>
                             <LinkListItem
-                            href="https://forecast.weather.gov/product.php?site=grr&product=sft&issuedby=mi"
-                            text="NWS Tabular State Forecast Text"
+                                href="https://forecast.weather.gov/product.php?site=grr&product=sft&issuedby=mi"
+                                text="NWS Tabular State Forecast Text"
                             />
-                        </p>
+                        </ul>
                     </div>
                     <div class="mt-4 pt-4 border-t border-emerald-800 text-xs text-slate-600 font-mono">
                         FPUS63 KGRR text forecast product
@@ -111,7 +111,7 @@
                 </div>
 
                 <div id="Regional-Forecast-Discussions"
-                     class="content-start p-6 rounded-xl bg-white border border-slate-300 text-slate-800 shadow-sm flex flex-col justify-between"
+                     class="content-start p-4 rounded-xl bg-white border border-slate-300 text-slate-800 shadow-sm flex flex-col justify-between"
                     >
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-4">
                         NWS Michigan Regional Forecast Report
@@ -150,7 +150,7 @@
             <div class="grid gap-4">
 
                 <div id="Regional-Forecast-Discussions"
-                     class="bg-white p-6 rounded-xl bg-white border border-slate-300 text-slate-800 shadow-sm flex flex-col justify-between"
+                     class="bg-white p-4 rounded-xl bg-white border border-slate-300 text-slate-800 shadow-sm flex flex-col justify-between"
                     >
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-4">
                         Michigan Regional Forecast Discussions
@@ -170,7 +170,7 @@
                 </div>
 
                 <div id="state_forecast" 
-                    class="bg-white p-6 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 shadow-sm flex flex-col justify-between" >
+                    class="bg-white p-4 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 shadow-sm flex flex-col justify-between" >
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-4">
                         Local Forecast by NWS Michigan Station
                     </h2>

@@ -33,7 +33,7 @@
 		</div>
 
 		<!-- Quick Info Panel -->
-		<div class="lg:col-span-4 bg-emerald-950/70 backdrop-blur border border-emerald-500/30 p-6 rounded-xl text-white space-y-4">
+		<div class="lg:col-span-4 bg-emerald-950/70 backdrop-blur border border-emerald-500/30 p-4 rounded-xl text-white space-y-4">
 			<h2 class="text-xl font-bold text-white border-b border-emerald-800 pb-2">
 				Dr. Jeff Andresen 
 			</h2>
@@ -69,7 +69,7 @@
 <section class="max-w-7xl mx-auto px-4 sm:px-8 py-16" aria-label="Key Programs and Projects">
 	<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 		<div class="card bg-white shadow-md border border-slate-200 hover:border-msu-green transition-all">
-			<div class="card-body p-6 flex flex-col justify-between">
+			<div class="card-body p-4 flex flex-col justify-between">
 				<div>
 					<div
 						class="w-12 h-12 rounded-lg bg-emerald-100 text-msu-green flex items-center justify-center font-bold mb-4"
@@ -96,7 +96,7 @@
 		</div>
 
 		<div class="card bg-white shadow-md border border-slate-200 hover:border-msu-green transition-all">
-			<div class="card-body p-6 flex flex-col justify-between">
+			<div class="card-body p-4 flex flex-col justify-between">
 				<div>
 					<div
 						class="w-12 h-12 rounded-lg bg-emerald-100 text-msu-green flex items-center justify-center font-bold mb-4"
@@ -125,7 +125,7 @@
 		</div>
 
 		<div class="card bg-white shadow-md border border-slate-200 hover:border-msu-green transition-all">
-			<div class="card-body p-6 flex flex-col justify-between">
+			<div class="card-body p-4 flex flex-col justify-between">
 				<div>
 					<div
 						class="w-12 h-12 rounded-lg bg-emerald-100 text-msu-green flex items-center justify-center font-bold mb-4"

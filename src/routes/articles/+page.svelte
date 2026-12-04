@@ -12,7 +12,7 @@
 		</div>
 
 		<!-- FROM MSU EXTENSION -->
-		<section aria-labelledby="msu-extension-heading" class="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-sm">
+		<section aria-labelledby="msu-extension-heading" class="bg-white p-4 sm:p-8 rounded-xl border border-slate-200 shadow-sm">
 			<h2 id="msu-extension-heading" class="text-xl font-extrabold text-msu-dark pb-3 border-b border-slate-200 mb-6">
 				From MSU Extension
 			</h2>
@@ -34,7 +34,7 @@
 		</section>
 
 		<!-- FROM CANR VEGETABLE TEAM -->
-		<section aria-labelledby="canr-veg-heading" class="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-sm">
+		<section aria-labelledby="canr-veg-heading" class="bg-white p-4 sm:p-8 rounded-xl border border-slate-200 shadow-sm">
 			<h2 id="canr-veg-heading" class="text-xl font-extrabold text-msu-dark pb-3 border-b border-slate-200 mb-6">
 				Weather Articles from CANR Vegetable Team
 			</h2>

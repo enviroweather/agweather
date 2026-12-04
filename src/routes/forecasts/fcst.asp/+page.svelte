@@ -151,7 +151,7 @@
 <div class="py-8 px-4 sm:px-8">
     <div class="max-w-7xl mx-auto space-y-8">
         <!-- HERO SECTION -->
-        <div class="bg-msu-dark text-white p-6 sm:p-8 rounded-2xl shadow-lg border-b-4 border-emerald-500">
+        <div class="bg-msu-dark text-white p-4 sm:p-8 rounded-2xl shadow-lg border-b-4 border-emerald-500">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <span class="badge bg-emerald-800 text-emerald-200 border-none font-bold text-xs uppercase tracking-wider mb-2">
