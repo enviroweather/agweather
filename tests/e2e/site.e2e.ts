@@ -43,6 +43,16 @@ test('home page renders from the static build', async ({ page }) => {
 	).toBeVisible();
 });
 
+test('links page is prerendered and available from navigation', async ({ page }) => {
+	await page.goto('/');
+
+	await page.getByRole('link', { name: 'Links', exact: true }).click();
+
+	await expect(page).toHaveURL(/\/links\/$/);
+	await expect(page.getByRole('heading', { level: 1, name: 'Weather and Climate Links' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'NOAA National Weather Service', exact: true })).toBeVisible();
+});
+
 test('legacy forecast route renders data from the PHP-compatible endpoint', async ({ page }) => {
 	await page.route('**/api/forecast-proxy.php?station=klan', async (route) => {
 		await route.fulfill({

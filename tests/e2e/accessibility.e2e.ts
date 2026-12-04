@@ -36,6 +36,7 @@ const forecastResponse = {
 const pages = [
 	{ name: 'home', path: '/' },
 	{ name: 'articles', path: '/articles/' },
+	{ name: 'weather links', path: '/links/' },
 	{ name: 'forecast index', path: '/forecasts/' },
 	{ name: '60-hour forecast', path: '/forecasts/fcst.asp/?station=klan' },
 	{ name: 'weather guidance', path: '/weather/' }

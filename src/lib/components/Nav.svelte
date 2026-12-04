@@ -11,7 +11,8 @@
 		{ href: '/', label: 'Home' },
 		{ href: '/forecasts/', label: 'Forecasts' },
 		{ href: '/weather/', label: 'Weather Resources' },
-		{ href: '/articles/', label: 'Articles' }
+		{ href: '/articles/', label: 'Articles' },
+		{ href: '/links/', label: 'Links' }
 	];
 
 	function isActive(href: string): boolean {
