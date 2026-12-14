@@ -135,6 +135,7 @@
             return acc + (f.precipitation_amount_6h ?? 0);
         }, 0);
 
+
         return {
             maxTemp,
             minTemp,
@@ -324,7 +325,8 @@
                                 <th scope="col" class="whitespace-normal ">Wind ({forecast.units.wind_speed})</th> 
                                 <th scope="col" class="whitespace-normal ">Cloud Coverage (%)</th>  
                                 <th scope="col" class="whitespace-normal text-center">6h Precip Probability</th> 
-                                <th scope="col" class="whitespace-normal text-center">6h Precip Amount</th> 
+                                <th scope="col" class="whitespace-normal text-center">6h Precip Amount ({forecast.units.precipitation})</th>
+                                <th scope="col" class="whitespace-normal text-center">6h Snow Amount ({forecast.units.precipitation})</th>
                                 <th scope="col" class="whitespace-normal text-center">6h T-storm Probability</th> 
                             </tr>
                         </thead>
@@ -433,6 +435,20 @@
                                             <span class="text-slate-700">—</span>
                                         {/if}
                                     </td>
+
+                                    <!-- snow_amount_6h -->
+                                    <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                                        {#if entry.snow_amount_6h !== null && entry.snow_amount_6h > 0}
+                                            <span class={entry.snow_amount_6h >= 1.0 ? 'font-bold text-white bg-blue-600 font-extrabold px-1.5 py-0.5 rounded' : 'text-blue-600'}>
+                                                {entry.snow_amount_6h.toFixed(2)}"
+                                            </span>
+                                        {:else if entry.snow_amount_6h === 0}
+                                            <span class="text-slate-700">0.00"</span>
+                                        {:else}
+                                            <span class="text-slate-700">—</span>
+                                        {/if}
+                                    </td>
+
 
                                     <!-- 6h Thunderstorm Probability -->
                                     <td class="py-2.5 px-2 text-center whitespace-nowrap">
