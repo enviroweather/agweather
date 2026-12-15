@@ -1,3 +1,34 @@
+2026-12-14
+
+experimented with sticky headers.  the table isn't that long, but scrolling with the 
+sticky top row would be nice. Except it's horrible experience on IOS which sticks the 
+cursor inside the table and you can't scroll below.  this is in a branch called 
+"fixed-table-header.   I had the right and left columns also fixed (daisy ui css hacks + 
+accessibility requirements (all rows in <thead> must be `<th>` ) means that both left 
+and right columns get fixed/sticky. 
+
+it's just not a great user experience. the scroll gets 'stuck' in the table 
+and it's kind of wobbly on iOS.  
+
+the branch may be abandoned.  
+
+
+2026-12-14
+
+added the snow amount column with some color when snow is 
+> 1"
+
+2026-12
+added routes and pages to mimic existing Agweather site so 
+not to give users with bookmarks a 404.  
+
+the fcst.asp page on original site used different query string param than I used;
+I added that a valid option
+
+added forecast page that is made up of links like the original
+
+also added routes to enable a redirect properly since
+
 2026-11-16 12pm
 
 Ran locate pnpm binary on system · Exited with code 1
