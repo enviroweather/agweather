@@ -4927,3 +4927,47 @@ header :focus-visible {
   }
 }
 
+
+/* *********************** */
+/* overrides from msu css theme for this app */
+
+/*
+ * Position-based sticky columns.
+ * Compatible with DaisyUI table-pin-rows.
+ */
+
+/* Pin first column */
+.table-pin-first-col tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background-color: var(--color-base-100);
+}
+
+/* Pin last column */
+.table-pin-last-col tr > :last-child {
+    position: sticky;
+    inset-inline-end: 0;
+    z-index: 1;
+    background-color: var(--color-base-100);
+}
+
+/*
+ * When rows are also pinned, ensure the header row
+ * stacks above sticky body cells.
+ */
+.table-pin-rows:is(
+    .table-pin-first-col,
+    .table-pin-last-col
+) thead tr {
+    z-index: 2;
+}
+
+/*
+ * Header corner cells must stack above other
+ * cells within their row.
+ */
+.table-pin-rows.table-pin-first-col thead tr > :first-child,
+.table-pin-rows.table-pin-last-col thead tr > :last-child {
+    z-index: 3;
+}

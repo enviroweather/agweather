@@ -13,6 +13,9 @@
     let fetchError = $state<string | null>(null);
     let isLoading = $state(true);
 
+    // table expansion, sticky headers
+    let tableExpanded = $state(false);
+
     $effect(() => {
         // new, logical param name
         const station = data.currentStation.code;
@@ -307,15 +310,20 @@
                 </div>
 
                 <!-- Responsive Table Wrapper -->
-                <div class="overflow-x-auto">
+                <!-- <div class="overflow-x-auto" style="height: 38rem;"> -->
+                <div id="weather-table-container"
+                        class="overflow-x-auto"
+                        style:max-height={tableExpanded ? 'none' : '38rem'}
+                        style:overflow-y={tableExpanded ? 'visible' : 'auto'}
+                    >
 
 <!-- -------------------------------------------------------- -->                    
                     <!-- ACTUAL TABLE -->
-                    <table id="60-hour-forecast-table-{data.currentStation.code}" class="table table-xs table-zebra table-sm w-full text-left table-pin-rows table-pin-cols" aria-describedby="forecast-table-heading">
+                    <table id="60-hour-forecast-table-{data.currentStation.code}" class="table table-xs table-zebra table-sm w-full text-left sticky-first-col table-pin-rows" aria-describedby="forecast-table-heading"> <!-- removed class table-pin-cols -->
                         <caption class="sr-only">
                             60-hour detailed agricultural weather forecast for {data.currentStation.name} in 3-hour intervals
                         </caption>
-                        <thead class="bg-slate-100 text-slate-800 text-xs font-bold border-b border-slate-300">
+                        <thead class="bg-slate-100 text-slate-800 text-xs font-bold border-b stickyborder-slate-300">
                             <tr>
                                 <th scope="col" class="whitespace-normal">Date / Time (ET)</th> 
                                 <th scope="col" class="whitespace-normal text-center">Temp 3H (°{forecast.units.temperature})</th> 
@@ -470,6 +478,20 @@
                 </div>
 
                 <div class="p-4 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex justify-end mb-2">
+                        <button
+                            type="button"
+                            class="btn btn-ghost btn-xs"
+                            aria-expanded={tableExpanded}
+                            aria-controls="weather-table-container"
+                            onclick={() => tableExpanded = !tableExpanded}
+                        >
+                            {tableExpanded ? 'Collapse table' : 'Expand table'}
+                        <span aria-hidden="true">
+                            {tableExpanded ? '▲' : '▼'}
+                        </span>
+                        </button>
+                    </div>
                     <span>
                         Data points: {forecast.forecasts.length} interval periods (~60 hours total)
                     </span>
@@ -492,3 +514,4 @@
         </div>
     </div>
 </div>
+
