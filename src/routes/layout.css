@@ -1258,10 +1258,40 @@ h6 {
   min-height: 2.2em;
   min-width: 2.2em;
 }
+
 .link {
   cursor: pointer;
   text-decoration-line: underline;
+  text-underline-offset: 3px;
 }
+
+.link:hover {
+  --tw-text-opacity: 1;
+  color: rgb(5 150 105 / var(--tw-text-opacity, 1));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* underline */
+.obvious-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* add bright green arrow to indicate off-site link */
+.obvious-link::after {
+  content: " →"; 
+  --tw-text-opacity: 1;
+  color: rgb(5 150 105 / var(--tw-text-opacity, 1));
+}
+
+/* bright green on hover for fun */
+.obvious-link:hover {
+  --tw-text-opacity: 1;
+  color: rgb(5 150 105 / var(--tw-text-opacity, 1));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .menu {
   display: flex;
   flex-direction: column;

@@ -240,7 +240,7 @@
                     <div class="text-xs font-semibold text-slate-800 mt-1">
                         {formatInitializedAt(forecast.initialized_at)}
                     </div>
-                    <div class="text-[11px] text-slate-500 mt-0.5">Source: <a href="https://vlab.noaa.gov/web/mdl/nbm">National Blend of Models</a></div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Source: <a class="obvious-link" href="https://vlab.noaa.gov/web/mdl/nbm">National Blend of Models</a></div>
                 </div>
 
                 <!-- PLAIN TEXT LINK -->
@@ -474,7 +474,7 @@
                         Data points: {forecast.forecasts.length} interval periods (~60 hours total)
                     </span>
                     <span>
-                        <a href="{base}/forecasts">Other NWS Forecasts</a>
+                        <a class="link" href="{base}/forecasts">Other NWS Forecasts</a>
                     </span>
                 </div>
             </section>
@@ -487,7 +487,7 @@
                 These forecast data tables are powered by the National Weather Service's National Blend of Models (NBM/NBS), bias-corrected and localized for Michigan Automated Weather Network (MAWN) weather stations across Michigan.
             </p>
             <p>
-                Report format and website developed by <a href="https://enviroweather.msu.edu">MSU Enviroweather</a> staff.
+                Report format and website developed by <a class="obvious-link" href="https://enviroweather.msu.edu">MSU Enviroweather staff</a>
             </p>
         </div>
     </div>
