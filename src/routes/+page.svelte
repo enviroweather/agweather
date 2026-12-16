@@ -165,47 +165,64 @@
 
 <!-- FUNDING SPONSORS -->
 <section class="max-w-7xl mx-auto px-4 sm:px-8 pb-16 text-center" aria-label="Research Sponsors">
-	<p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-6 font-sans">Research Supported By</p>
-	<div class="flex flex-wrap items-center justify-center gap-6 text-slate-600 font-bold text-sm">
-		<a
-			href="https://usda.gov"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="p-3 border border-slate-200 rounded-lg bg-white shadow-sm hover:border-msu-green hover:text-msu-dark transition-colors"
-		>
-			USDA
-		</a>
-		<a
-			href="https://www.canr.msu.edu/research/agbioresearch/"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="p-3 border border-slate-200 rounded-lg bg-white shadow-sm hover:border-msu-green hover:text-msu-dark transition-colors"
-		>
-			Michigan AgBioResearch (MABR)
-		</a>
-		<a
-			href="https://www.canr.msu.edu/outreach/"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="p-3 border border-slate-200 rounded-lg bg-white shadow-sm hover:border-msu-green hover:text-msu-dark transition-colors"
-		>
-			MSU Extension
-		</a>
-		<a
-			href="https://www.canr.msu.edu/project-greeen/"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="p-3 border border-slate-200 rounded-lg bg-white shadow-sm hover:border-msu-green hover:text-msu-dark transition-colors"
-		>
-			Project GREEEN
-		</a>
-		<a
-			href="https://www.michigan.gov/mdard"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="p-3 border border-slate-200 rounded-lg bg-white shadow-sm hover:border-msu-green hover:text-msu-dark transition-colors"
-		>
-			Michigan Dept. of Agriculture & Rural Development
-		</a>
-	</div>
+    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-6 font-sans">
+        Research Supported By
+    </p>
+
+    <ul class="flex flex-wrap items-center justify-center gap-6 text-slate-600 font-bold text-sm list-none">
+        <li>
+            <a
+                href="https://usda.gov"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block p-3 border border-slate-200 rounded-lg bg-white shadow-sm hover:border-msu-green hover:text-msu-dark transition-colors"
+            >
+                USDA
+            </a>
+        </li>
+
+        <li>
+            <a
+                href="https://www.canr.msu.edu/research/agbioresearch/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block p-3 border border-slate-200 rounded-lg bg-white shadow-sm hover:border-msu-green hover:text-msu-dark transition-colors"
+            >
+                Michigan AgBioResearch (MABR)
+            </a>
+        </li>
+
+        <li>
+            <a
+                href="https://www.canr.msu.edu/outreach/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block p-3 border border-slate-200 rounded-lg bg-white shadow-sm hover:border-msu-green hover:text-msu-dark transition-colors"
+            >
+                MSU Extension
+            </a>
+        </li>
+
+        <li>
+            <a
+                href="https://www.canr.msu.edu/project-greeen/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block p-3 border border-slate-200 rounded-lg bg-white shadow-sm hover:border-msu-green hover:text-msu-dark transition-colors"
+            >
+                Project GREEEN
+            </a>
+        </li>
+
+        <li>
+            <a
+                href="https://www.michigan.gov/mdard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block p-3 border border-slate-200 rounded-lg bg-white shadow-sm hover:border-msu-green hover:text-msu-dark transition-colors"
+            >
+                Michigan Dept. of Agriculture &amp; Rural Development
+            </a>
+        </li>
+    </ul>
 </section>
