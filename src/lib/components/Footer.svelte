@@ -27,18 +27,31 @@
                     >
                     | (517) 432-6520
                 </p>
+                <p class="pt-2">
+                    <a href="https://enviroweather.msu.edu" target="_blank" rel="noopener noreferrer" 
+                    class="underline hover:text-emerald-300 underline-offset-4 hover:underline">
+                    Enviroweather &rarr;
+                    </a>
+                </p>
             </address>
         </div>
 
         <div>
             <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-3 font-sans">Site Navigation</h3>
-            <ul class="text-xs sm:text-sm space-y-2 text-slate-100">
+                        <ul class="text-xs sm:text-sm space-y-2 text-slate-100">
                 <li><a href={`${base}/`} class="hover:text-emerald-300 underline-offset-4 hover:underline">Home</a></li>
                 <li><a href={`${base}/forecasts/`} class="hover:text-emerald-300 underline-offset-4 hover:underline">Forecast Reports</a></li>
                 <li><a href={`${base}/weather/`} class="hover:text-emerald-300 underline-offset-4 hover:underline">Weather Resources</a></li>
-                <li><a href={`${base}/articles/`} class="hover:text-emerald-300 underline-offset-4 hover:underline">Articles & News</a></li>
-                <li><a href="https://enviroweather.msu.edu" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 underline-offset-4 hover:underline">Enviroweather &rarr;</a></li>
+                <li><a href={`${base}/articles/`} class="hover:text-emerald-300 underline-offset-4 hover:underline">Articles & News</a></li>                
             </ul>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-white mt-3 mb-3 font-sans">Privacy Statement</h3>
+            <p class="text-xs sm:text-sm space-y-2 text-slate-100">
+                This site does not use cookies or collect personal information. 
+                Only standard web server traffic logs are recorded for basic 
+                usage statistics, security, and site maintenance.
+            </p>
+
+
         </div>
 
         <div>
@@ -71,6 +84,6 @@
 
     <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
         <p>&copy; 2026 Michigan State University Board of Trustees</p>
-        <p class="text-slate-400">WCAG 2.2 Compliant • MSU Web Standards</p>
+        <p class="text-slate-400">Site design &amp; maintenance by Enviroweather Staff</p>
     </div>
 </footer>
