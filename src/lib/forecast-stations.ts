@@ -38,30 +38,35 @@ export function getRawDataUrl(stationCode: string): string {
 }
 
 /**
- * Curated list of Michigan weather stations available in the MAWN NBM/NBS forecast repository.
+ * Curated list of Michigan weather stations available in the MAWN NBM/NBS forecast repository,
+ * sourced from notes/station-info.csv (excluding Wisconsin stations) and grouped into
+ * 6 Michigan forecast / agricultural regions.
  */
 export const NWS_STATIONS: ForecastStation[] = [
-	// Mid-Michigan / Central
+	// Central Michigan (Mid-Michigan & South Central)
 	{ code: 'klan', name: 'Lansing (Capital City Airport / MSU)', region: 'Central Michigan' },
 	{ code: 'kjxn', name: 'Jackson (Reynolds Field)', region: 'Central Michigan' },
 	{ code: 'krnp', name: 'Owosso Community Airport', region: 'Central Michigan' },
 	{ code: 'ktew', name: 'Mason (Jewett Field)', region: 'Central Michigan' },
 	{ code: 'kmop', name: 'Mount Pleasant Municipal', region: 'Central Michigan' },
 	{ code: 'kamn', name: 'Alma (Gratiot Community)', region: 'Central Michigan' },
+	{ code: 'kfpk', name: 'Charlotte (Fitch H. Beach Airport)', region: 'Central Michigan' },
+	{ code: 'krqb', name: 'Big Rapids (Roben-Hood Airport)', region: 'Central Michigan' },
+	{ code: 'kjym', name: 'Hillsdale Municipal', region: 'Central Michigan' },
 
-	// West / Southwest
-	{ code: 'kgrr', name: 'Grand Rapids (Gerald R. Ford)', region: 'West Michigan' },
-	{ code: 'kbiv', name: 'Holland (Tulip City)', region: 'West Michigan' },
-	{ code: 'kmkg', name: 'Muskegon County Airport', region: 'West Michigan' },
-	{ code: 'kfpk', name: 'Fremont Municipal', region: 'West Michigan' },
-	{ code: 'kazo', name: 'Kalamazoo / Battle Creek', region: 'Southwest Michigan' },
-	{ code: 'kbtl', name: 'Battle Creek (W. K. Kellogg)', region: 'Southwest Michigan' },
-	{ code: 'kbeh', name: 'Benton Harbor (Southwest Regional)', region: 'Southwest Michigan' },
-	{ code: 'klwa', name: 'South Haven Regional', region: 'Southwest Michigan' },
-	{ code: 'krmy', name: 'Marshall (Brooks Field)', region: 'Southwest Michigan' },
-	{ code: 'koeb', name: 'Coldwater (Branch County)', region: 'Southwest Michigan' },
+	// West & Southwest Michigan
+	{ code: 'kgrr', name: 'Grand Rapids (Gerald R. Ford)', region: 'West & Southwest Michigan' },
+	{ code: 'kbiv', name: 'Holland (Tulip City)', region: 'West & Southwest Michigan' },
+	{ code: 'kmkg', name: 'Muskegon County Airport', region: 'West & Southwest Michigan' },
+	{ code: 'kazo', name: 'Kalamazoo / Battle Creek', region: 'West & Southwest Michigan' },
+	{ code: 'kbtl', name: 'Battle Creek (W. K. Kellogg)', region: 'West & Southwest Michigan' },
+	{ code: 'kbeh', name: 'Benton Harbor (Southwest Regional)', region: 'West & Southwest Michigan' },
+	{ code: 'klwa', name: 'South Haven Regional', region: 'West & Southwest Michigan' },
+	{ code: 'krmy', name: 'Marshall (Brooks Field)', region: 'West & Southwest Michigan' },
+	{ code: 'koeb', name: 'Coldwater (Branch County)', region: 'West & Southwest Michigan' },
+	{ code: 'kirs', name: 'Sturgis (Kirsch Municipal)', region: 'West & Southwest Michigan' },
 
-	// Southeast / Thumb
+	// Southeast Michigan
 	{ code: 'kdtw', name: 'Detroit Metro Airport', region: 'Southeast Michigan' },
 	{ code: 'karb', name: 'Ann Arbor Municipal', region: 'Southeast Michigan' },
 	{ code: 'kdet', name: 'Detroit (Coleman A. Young City)', region: 'Southeast Michigan' },
@@ -69,13 +74,22 @@ export const NWS_STATIONS: ForecastStation[] = [
 	{ code: 'kyip', name: 'Ypsilanti (Willow Run)', region: 'Southeast Michigan' },
 	{ code: 'kozw', name: 'Howell (Livingston County)', region: 'Southeast Michigan' },
 	{ code: 'kadg', name: 'Adrian (Lenawee County)', region: 'Southeast Michigan' },
-	{ code: 'kphn', name: 'Port Huron (St. Clair County)', region: 'The Thumb' },
-	{ code: 'kbax', name: 'Bad Axe (Huron County Memorial)', region: 'The Thumb' },
-	{ code: 'kcfs', name: 'Caro (Tuscola Area)', region: 'The Thumb' },
-	{ code: 'kfnt', name: 'Flint (Bishop International)', region: 'The Thumb / Genesee' },
-	{ code: 'kmbs', name: 'Saginaw / Midland / Bay City (MBS)', region: 'Saginaw Valley' },
+	{ code: 'kfnt', name: 'Flint (Bishop International)', region: 'Southeast Michigan' },
+	{ code: 'konz', name: 'Detroit / Grosse Ile', region: 'Southeast Michigan' },
+	{ code: 'kduh', name: 'Lambertville (Toledo Suburban)', region: 'Southeast Michigan' },
+	{ code: 'kttf', name: 'Monroe (Custer Airport)', region: 'Southeast Michigan' },
+	{ code: 'kmtc', name: 'Mt. Clemens (Selfridge ANGB)', region: 'Southeast Michigan' },
+	{ code: 'kvll', name: 'Troy (Oakland / Troy Airport)', region: 'Southeast Michigan' },
 
-	// Northern Lower
+	// Saginaw Valley & The Thumb
+	{ code: 'kmbs', name: 'Saginaw / Midland / Bay City (MBS International)', region: 'Saginaw Valley & The Thumb' },
+	{ code: 'khyx', name: 'Saginaw (Saginaw County H.W. Browne Airport)', region: 'Saginaw Valley & The Thumb' },
+	{ code: 'kphn', name: 'Port Huron (St. Clair County)', region: 'Saginaw Valley & The Thumb' },
+	{ code: 'kbax', name: 'Bad Axe (Huron County Memorial)', region: 'Saginaw Valley & The Thumb' },
+	{ code: 'kcfs', name: 'Caro (Tuscola Area)', region: 'Saginaw Valley & The Thumb' },
+	{ code: 'kp58', name: 'Port Hope', region: 'Saginaw Valley & The Thumb' },
+
+	// Northern Lower Peninsula
 	{ code: 'ktvc', name: 'Traverse City (Cherry Capital)', region: 'Northern Lower Peninsula' },
 	{ code: 'kcad', name: 'Cadillac (Wexford County)', region: 'Northern Lower Peninsula' },
 	{ code: 'kmbl', name: 'Manistee (Blacker Airport)', region: 'Northern Lower Peninsula' },
@@ -86,6 +100,13 @@ export const NWS_STATIONS: ForecastStation[] = [
 	{ code: 'kcvx', name: 'Charlevoix Municipal', region: 'Northern Lower Peninsula' },
 	{ code: 'kfks', name: 'Frankfort (Dow Memorial)', region: 'Northern Lower Peninsula' },
 	{ code: 'khtl', name: 'Houghton Lake (Roscommon County)', region: 'Northern Lower Peninsula' },
+	{ code: 'ksjx', name: 'Beaver Island Airport', region: 'Northern Lower Peninsula' },
+	{ code: 'kacb', name: 'Bellaire (Antrim County)', region: 'Northern Lower Peninsula' },
+	{ code: 'kslh', name: 'Cheboygan County Airport', region: 'Northern Lower Peninsula' },
+	{ code: 'kgov', name: 'Grayling (Army Airfield)', region: 'Northern Lower Peninsula' },
+	{ code: 'kmgn', name: 'Harbor Springs Airport', region: 'Northern Lower Peninsula' },
+	{ code: 'kosc', name: 'Oscoda (Oscoda-Wurtsmith)', region: 'Northern Lower Peninsula' },
+	{ code: 'kpzq', name: 'Rogers City (Presque Isle County)', region: 'Northern Lower Peninsula' },
 
 	// Upper Peninsula
 	{ code: 'ksaw', name: 'Marquette (Sawyer International)', region: 'Upper Peninsula' },
@@ -95,7 +116,12 @@ export const NWS_STATIONS: ForecastStation[] = [
 	{ code: 'kimt', name: 'Iron Mountain (Ford Airport)', region: 'Upper Peninsula' },
 	{ code: 'kiwd', name: 'Ironwood (Gogebic-Iron County)', region: 'Upper Peninsula' },
 	{ code: 'kmnm', name: 'Menominee Regional', region: 'Upper Peninsula' },
-	{ code: 'kmcd', name: 'Mackinac Island Airport', region: 'Upper Peninsula' }
+	{ code: 'kmcd', name: 'Mackinac Island Airport', region: 'Upper Peninsula' },
+	{ code: 'kciu', name: 'Chippewa International (AWOS)', region: 'Upper Peninsula' },
+	{ code: 'kp59', name: 'Copper Harbor', region: 'Upper Peninsula' },
+	{ code: 'kisq', name: 'Manistique (Schoolcraft County)', region: 'Upper Peninsula' },
+	{ code: 'kp53', name: 'Munising', region: 'Upper Peninsula' },
+	{ code: 'kery', name: 'Newberry (Luce County)', region: 'Upper Peninsula' }
 ];
 
 export function findStation(code: string): ForecastStation | undefined {
