@@ -20,12 +20,12 @@
 
 		<!-- Right: Institutional Tools & Search -->
 		<nav aria-label="MSU Institutional Links" class="flex items-center gap-4 text-xs text-emerald-100 font-medium">
-		<a href="https://msu.edu/search" target="_blank" rel="noopener noreferrer" class="hover:text-white flex items-center gap-1.5 py-1 underline-offset-4 hover:underline">
+		<a href="https://search.msu.edu" target="_blank" rel="noopener noreferrer" class="hover:text-white flex items-center gap-1.5 py-1 underline-offset-4 hover:underline">
 			<svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
 			<span class="hidden sm:inline">Search MSU</span>
 		</a>
 		<!-- <a href="https://comms.msu.edu/resources/web-standards" target="_blank" rel="noopener noreferrer" class="hidden md:inline-block hover:text-white underline-offset-4 hover:underline">Web Standards</a> -->
-		<a href="https://msue.msu.edu" target="_blank" rel="noopener noreferrer" class="hidden md:inline-block hover:text-white underline-offset-4 hover:underline">MSU Extension</a>
+		<a href="https://www.canr.msu.edu/outreach/" target="_blank" rel="noopener noreferrer" class="hidden md:inline-block hover:text-white underline-offset-4 hover:underline">MSU Extension</a>
 		</nav>
 	</div>
 	</div>
