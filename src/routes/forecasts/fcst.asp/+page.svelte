@@ -325,9 +325,9 @@
                                 <th scope="col" class="whitespace-normal ">Wind ({forecast.units.wind_speed})</th> 
                                 <th scope="col" class="whitespace-normal ">Cloud Coverage (%)</th>  
                                 <th scope="col" class="whitespace-normal text-center">6h Precip Probability</th> 
+                                <th scope="col" class="whitespace-normal text-center">6h T-storm Probability</th> 
                                 <th scope="col" class="whitespace-normal text-center">6h Precip Amount ({forecast.units.precipitation})</th>
                                 <th scope="col" class="whitespace-normal text-center">6h Snow Amount ({forecast.units.precipitation})</th>
-                                <th scope="col" class="whitespace-normal text-center">6h T-storm Probability</th> 
                             </tr>
                         </thead>
                         <tbody class="text-xs divide-y divide-slate-200 font-medium text-slate-700">
@@ -423,6 +423,17 @@
                                         {/if}
                                     </td>
 
+                                    <!-- 6h Thunderstorm Probability -->
+                                    <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                                        {#if entry.thunderstorm_probability_6h !== null && entry.thunderstorm_probability_6h > 0}
+                                            <span class="text-amber-800 font-bold bg-amber-50 px-1.5 py-0.5 rounded">
+                                                {Math.round(entry.thunderstorm_probability_6h)}%
+                                            </span>
+                                        {:else}
+                                            <span class="text-slate-700">—</span>
+                                        {/if}
+                                    </td>
+
                                     <!-- 6h Precip Amount -->
                                     <td class="py-2.5 px-2 text-center whitespace-nowrap">
                                         {#if entry.precipitation_amount_6h !== null && entry.precipitation_amount_6h > 0}
@@ -449,17 +460,6 @@
                                         {/if}
                                     </td>
 
-
-                                    <!-- 6h Thunderstorm Probability -->
-                                    <td class="py-2.5 px-2 text-center whitespace-nowrap">
-                                        {#if entry.thunderstorm_probability_6h !== null && entry.thunderstorm_probability_6h > 0}
-                                            <span class="text-amber-800 font-bold bg-amber-50 px-1.5 py-0.5 rounded">
-                                                {Math.round(entry.thunderstorm_probability_6h)}%
-                                            </span>
-                                        {:else}
-                                            <span class="text-slate-700">—</span>
-                                        {/if}
-                                    </td>
                                 </tr>
                             {/each}
                         </tbody>
