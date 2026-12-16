@@ -252,12 +252,12 @@
                             target="_blank"
                             rel="noopener noreferrer"
                             class="btn btn-xs bg-emerald-800 text-white hover:bg-msu-green hover:text-emerald-200"
-                            title="View legacy text-only, viewable version of 60 forecast for {data.currentStation.code} (not Accessible)"
+                            title="View legacy text-only, viewable version of 60 forecast for {data.currentStation.code}"
                         >
                             Formatted plain-text report &rarr;
                         </a>
                     </div>
-                    <div class="text-[11px] text-slate-500 mt-0.5">Enivorweather/MAWN</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Enviroweather/MAWN</div>
                 </div>
 
                 <!-- JSON LINK -->
@@ -269,7 +269,7 @@
                             target="_blank"
                             rel="noopener noreferrer"
                             class="btn btn-xs bg-emerald-800 text-white hover:bg-msu-green hover:text-emerald-200"
-                            title="View raw JSON data returned from the site's PHP proxy"
+                            title="View raw JSON data version of NBM forecast for {data.currentStation.code}"
                         >
                             View Data file (JSON format) &rarr;
                         </a>
